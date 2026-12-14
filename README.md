@@ -33,6 +33,8 @@ It ticks each one as you go. Open it again any time from the menu bar icon › *
 
 Prefer a zip? `DoubleTapDrag.zip` on the [releases page](https://github.com/Mattciao96/doubletapdrag/releases/latest) has the same app.
 
+**Updating:** from 1.1.1 on, every release is signed with the same certificate, so macOS keeps DoubleTapDrag's Accessibility permission when you update. Coming from 1.1.0 or earlier, allow it once more: in **Accessibility**, select DoubleTapDrag, remove it with **−**, then add the new copy with **+**.
+
 ## Use
 
 - **Double tap and drag:** tap, then put your finger down again and move. The drag starts as soon as your finger moves, or after a short hold.
@@ -99,7 +101,19 @@ You need the Xcode Command Line Tools (`xcode-select --install`).
 ./build.sh
 ```
 
-This makes `build/DoubleTapDrag.app` and the two files to attach to a release: `build/DoubleTapDrag.dmg` (the drag-to-Applications installer) and `build/DoubleTapDrag.zip`. The `.dmg` needs [dmgbuild](https://github.com/dmgbuild/dmgbuild) in a private virtual environment, once: `python3 -m venv .venv && .venv/bin/pip install dmgbuild==2.0.0`. Every build has a new signature, so remove DoubleTapDrag from **Accessibility** and allow it again after rebuilding.
+This makes `build/DoubleTapDrag.app` and the two files to attach to a release: `build/DoubleTapDrag.dmg` (the drag-to-Applications installer) and `build/DoubleTapDrag.zip`. The `.dmg` needs [dmgbuild](https://github.com/dmgbuild/dmgbuild) in a private virtual environment, once: `python3 -m venv .venv && .venv/bin/pip install dmgbuild==2.0.0`. 
+
+Builds are signed with a code signing certificate named `DoubleTapDrag Self-Signed` if your keychain has one, so macOS keeps the Accessibility permission from one build to the next. Without it, `build.sh` signs ad hoc and every build has to be allowed in Accessibility again. To make your own certificate once (it stays in your login keychain; `SIGN_ID="Other Name" ./build.sh` picks a different one):
+
+```sh
+openssl req -x509 -newkey rsa:3072 -sha256 -days 7300 -nodes -keyout key.pem -out cert.pem \
+  -subj "/CN=DoubleTapDrag Self-Signed" -addext "basicConstraints=critical,CA:FALSE" \
+  -addext "keyUsage=critical,digitalSignature" -addext "extendedKeyUsage=critical,codeSigning"
+openssl pkcs12 -export -inkey key.pem -in cert.pem -out id.p12 -passout pass:temp \
+  -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1
+security import id.p12 -k ~/Library/Keychains/login.keychain-db -P temp -T /usr/bin/codesign
+rm key.pem cert.pem id.p12
+```
 
 To see what DoubleTapDrag sees:
 
@@ -122,7 +136,7 @@ The website is in `site/`, a plain static page.
 
 - Only tested on macOS 27, with a MacBook's built-in trackpad.
 - It relies on a private Apple framework, so a macOS update could break it.
-- It isn't signed with an Apple Developer ID, hence the Open Anyway step, and each update needs Accessibility allowed again.
+- It isn't signed with an Apple Developer ID, hence the Open Anyway step. Releases are signed with the project's own certificate instead, which is enough for macOS to keep the Accessibility permission across updates (from 1.1.1 on).
 
 ## Credits
 
