@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoubleTapDrag: Windows-style double tap and drag for Mac trackpads</title>
+<meta name="claude:search" content="Landing page for DoubleTapDrag, a free Mac menu bar app that gives the trackpad Windows-style double tap and drag. It shows a timeline of macOS dragging versus DoubleTapDrag after the finger lifts, a comparison of the macOS drag settings, install steps and an FAQ. A white product homepage with an ultramarine accent.">
+<meta name="description" content="Double tap and drag on your Mac trackpad like on Windows: the item drops the instant you lift your finger. No drag lock, no delay. Free menu bar app.">
+<link rel="canonical" href="https://doubletapdrag.pages.dev/">
+<meta name="theme-color" content="#1d2bd8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DoubleTapDrag">
+<meta property="og:title" content="DoubleTapDrag: Windows-style double tap and drag for your Mac">
+<meta property="og:description" content="Double tap and drag on your Mac trackpad. Lift your finger and it drops. No drag lock, no delay.">
+<meta property="og:url" content="https://doubletapdrag.pages.dev/">
+<meta property="og:image" content="https://doubletapdrag.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"DoubleTapDrag","url":"https://doubletapdrag.pages.dev/",
+ "description":"Windows-style double tap and drag for Mac trackpads: the item drops the instant you lift your finger, with no drag lock delay.",
+ "applicationCategory":"UtilitiesApplication","operatingSystem":"macOS","softwareVersion":"1.0",
+ "image":"https://doubletapdrag.pages.dev/icon-512.png",
+ "downloadUrl":"https://github.com/Mattciao96/doubletapdrag/releases/latest/download/DoubleTapDrag.zip",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Why does my Mac keep dragging after I lift my finger?","acceptedAnswer":{"@type":"Answer","text":"With macOS dragging set to Without Drag Lock, the Mac keeps holding the item for a moment after you lift, so you can touch again to continue the drag. There is no setting to shorten that wait. With Drag Lock, it holds on until you tap again."}},
+ {"@type":"Question","name":"What is this gesture called?","acceptedAnswer":{"@type":"Answer","text":"Windows calls it Tap twice and drag. On a Mac it is called dragging, under Accessibility, Pointer Control, Trackpad Options. People also call it double tap and drag, tap and drag, tap to drag or tap-and-a-half."}},
+ {"@type":"Question","name":"Can I remove the drag lock delay in macOS settings?","acceptedAnswer":{"@type":"Answer","text":"No. macOS offers Without Drag Lock, With Drag Lock and Three-Finger Drag, and none of them lets go the moment you lift one finger. DoubleTapDrag replaces the built-in dragging: you turn that off and DoubleTapDrag does the drag instead."}},
+ {"@type":"Question","name":"Does it slow down my Mac or drain the battery?","acceptedAnswer":{"@type":"Answer","text":"No. It uses about 18 MB of memory and no CPU while your fingers are off the trackpad, and around 1% while you use it."}},
+ {"@type":"Question","name":"Why does it need Accessibility permission?","acceptedAnswer":{"@type":"Answer","text":"To press and release the mouse button for you and to turn pointer moves into a drag. DoubleTapDrag never connects to the internet and collects nothing."}},
+ {"@type":"Question","name":"Does it work with Magic Trackpad?","acceptedAnswer":{"@type":"Answer","text":"Yes. It listens to every Apple multitouch trackpad, built in or Magic Trackpad, and follows the one you are touching."}}
+]}]}
+</script>
+<style>
+/* VOICE  everyday product page: calm, exact, one clear promise
+   IDEA   a stopwatch trace of a drag: the moment the finger lifts, and when the item really drops
+   PICTURE two timelines, macOS and DoubleTapDrag, under one "finger lifts" line; a playhead sweeps and each drop pops in
+   COLOUR white ground, near-black ink, ultramarine for DoubleTapDrag, hatched grey for the time macOS keeps holding
+   TYPE   the Mac's own system face (SF Pro), no web fonts, so it loads instantly
+   LAYOUT title and download across the top, the timeline full width beneath; sections below in two columns, one on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--soft:light-dark(#5b5d6b,#a4a6b8);--line:light-dark(#e3e4ea,#262838);--panel:light-dark(#ffffff,#0d0e18);--acc:light-dark(#1d2bd8,#8a94ff);--acc-ink:#ffffff;--hang:light-dark(#b9bccb,#4a4d63)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.band{padding-block:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:650;font-size:19px}
+.brand img{width:34px;height:34px}
+.nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav a:hover{color:var(--acc)}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.05;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance;max-width:16ch;font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;font-weight:700}
+h3{font-size:17px;margin:0 0 4px;font-weight:650}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:38em;margin:0 0 26px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--acc)}
+.btn.main{background:var(--acc);color:var(--acc-ink)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.alt{color:var(--acc)}
+.btn:focus-visible,.nav a:focus-visible,.brand:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.fine{font-size:14px;color:var(--soft);margin:14px 0 0}
+.hero{display:grid;gap:clamp(28px,4vw,48px)}
+.tl{display:grid;grid-template-columns:8.5em minmax(0,1fr);column-gap:18px;row-gap:22px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px) clamp(16px,3vw,36px) 22px}
+.tl figcaption{grid-column:1/-1;font-weight:650;font-size:16px}
+.who{font-weight:650;font-size:16px;padding-top:6px}
+.who.us{color:var(--acc)}
+.who small{display:block;font-size:14px;font-weight:500;color:var(--soft);line-height:1.3;margin-top:2px}
+.track{position:relative}
+.rail{position:relative;height:34px;border-radius:9px;background:var(--line)}
+.seg{position:absolute;top:0;bottom:0;left:var(--l,0);width:var(--w)}
+.seg.drag{background:var(--ink);border-radius:9px 0 0 9px;color:var(--bg);font-size:14px;font-weight:600;line-height:34px;padding-left:12px;overflow:hidden;white-space:nowrap}
+.us .seg.drag{background:var(--acc);color:var(--acc-ink)}
+.seg.hang{background:repeating-linear-gradient(135deg,var(--hang) 0 7px,transparent 7px 13px);border-radius:0 9px 9px 0}
+.drop{position:absolute;z-index:2;top:50%;left:var(--l);width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.us .drop{border-color:var(--acc)}
+.note{font-size:15px;color:var(--soft);margin-top:10px}
+.note b{color:var(--ink);font-weight:600}
+.us .note b{color:var(--acc)}
+.who.first{padding-top:32px}
+.liftlab{position:relative;height:26px}
+.liftlab span{position:absolute;left:45%;transform:translateX(-50%);bottom:4px;white-space:nowrap;font-size:14px;font-weight:600}
+.lift{position:absolute;left:45%;top:-7px;bottom:-7px;border-left:2px dashed var(--soft);z-index:1}
+.ph{position:absolute;z-index:3;top:-8px;bottom:-8px;width:2px;background:var(--acc);left:0;opacity:0}
+.axis{grid-column:2;font-size:14px;color:var(--soft);text-align:right;padding-top:2px}
+@media (prefers-reduced-motion:no-preference){
+.ph{animation:sweep 5s linear infinite}
+.drop{animation:pop 5s infinite both}
+.us .drop{animation-name:pop2}
+}
+@keyframes sweep{0%{left:0;opacity:1}85%{left:100%;opacity:1}92%,100%{left:100%;opacity:0}}
+@keyframes pop{0%,66%{transform:scale(0)}69%{transform:scale(1.35)}72%,100%{transform:scale(1)}}
+@keyframes pop2{0%,38%{transform:scale(0)}41%{transform:scale(1.35)}44%,100%{transform:scale(1)}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.alt-band{background:var(--panel);border-block:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+tr.win td{color:var(--acc)}
+tr.win td:first-child{color:var(--acc)}
+.yes,.no{white-space:nowrap;font-weight:600}
+.no{color:var(--soft)}
+.yes{color:var(--acc)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);font-weight:700}
+ol.steps p{margin:0}
+.ui{font-weight:600;white-space:nowrap}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:26px clamp(28px,4vw,56px)}
+.faq p{margin:0;color:var(--ink)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .bar{flex-wrap:wrap}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.tl{grid-template-columns:minmax(0,1fr);row-gap:8px}
+.who,.who.first{padding-top:10px}
+.axis{grid-column:1}
+table{font-size:15px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}
+td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">DoubleTapDrag</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#compare">Why</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Mattciao96/doubletapdrag">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band" style="padding-top:clamp(12px,2vw,28px)">
+  <div class="wrap hero">
+    <div>
+      <h1>Windows-style double tap and drag for your Mac trackpad</h1>
+      <p class="lede">Double tap and drag. Lift your finger and the item drops right there: no drag lock, no waiting, no extra tap to let go.</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/Mattciao96/doubletapdrag/releases/latest/download/DoubleTapDrag.zip">Download for Mac</a>
+        <a class="btn alt" href="https://github.com/Mattciao96/doubletapdrag">Source on GitHub</a>
+      </div>
+      <p class="fine">Only tested on macOS 27.</p>
+    </div>
+
+    <figure class="tl" style="margin:0" aria-label="Timeline: with macOS dragging set to Without Drag Lock, the item stays held for a moment after the finger lifts; with DoubleTapDrag it drops at the moment of lifting.">
+      <figcaption>What happens when you lift your finger</figcaption>
+
+      <div class="who first">macOS<small>Without Drag Lock</small></div>
+      <div class="track">
+        <div class="liftlab"><span>finger lifts</span></div>
+        <div class="rail"><span class="seg drag" style="--w:45%">dragging</span><span class="seg hang" style="--l:45%;--w:33%"></span><span class="lift"></span><span class="drop" style="--l:78%"></span><span class="ph"></span></div>
+        <div class="note">Still holding after you lift, then <b>&nbsp;drops a moment later</b></div>
+      </div>
+
+      <div class="who us">DoubleTapDrag</div>
+      <div class="track us">
+        <div class="rail"><span class="seg drag" style="--w:45%">dragging</span><span class="lift"></span><span class="drop" style="--l:45%"></span><span class="ph"></span></div>
+        <div class="note"><b>Drops the instant you lift</b></div>
+      </div>
+
+      <div class="axis">time →</div>
+    </figure>
+    <!-- Demo video: put demo.mp4 (and a demo.jpg still) next to this file and paste this here:
+    <video src="demo.mp4" poster="demo.jpg" autoplay muted loop playsinline width="1240" style="width:100%;height:auto;border-radius:18px" aria-label="DoubleTapDrag demo: tap, drag a file, lift to drop"></video>
+    -->
+  </div>
+</section>
+
+<section class="band alt-band" id="compare">
+  <div class="wrap cols">
+    <div>
+      <h2>No macOS setting drops when you lift</h2>
+      <p>macOS has three ways to drag with the trackpad. None of them works like Windows, where the drag ends the moment your finger leaves the touchpad.</p>
+      <p>We looked for another Mac app that fixes this and couldn't find one that's still maintained. So we made DoubleTapDrag.</p>
+    </div>
+    <table class="stack">
+      <thead><tr><th>Option</th><th>When you lift your finger</th><th>Like Windows</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Option">Without Drag Lock</td><td data-l="When you lift">Keeps holding for a moment, in case you touch again</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
+        <tr><td data-l="Option">With Drag Lock</td><td data-l="When you lift">Keeps holding until you tap again</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
+        <tr><td data-l="Option">Three-Finger Drag</td><td data-l="When you lift">A different gesture: you drag with three fingers</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
+        <tr class="win"><td data-l="Option">DoubleTapDrag</td><td data-l="When you lift">Drops instantly</td><td data-l="Like Windows"><span class="yes">Yes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap cols">
+    <div>
+      <h2>Install in a minute</h2>
+      <p>DoubleTapDrag lives in the menu bar. From its hand icon you can pause it, start it at login or quit it.</p>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn main" href="https://github.com/Mattciao96/doubletapdrag/releases/latest/download/DoubleTapDrag.zip">Download for Mac</a>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><p>Download DoubleTapDrag, unzip it and move it to <span class="ui">Applications</span>.</p></li>
+      <li><p>Open it. If macOS says it can't check the app, go to <span class="ui">System Settings › Privacy &amp; Security</span> and click <span class="ui">Open Anyway</span>.</p></li>
+      <li><p>When asked, turn on DoubleTapDrag in <span class="ui">Privacy &amp; Security › Accessibility</span>.</p></li>
+      <li><p>In <span class="ui">Trackpad</span>, keep <span class="ui">Tap to click</span> on. In <span class="ui">Accessibility › Pointer Control › Trackpad Options</span>, turn off <span class="ui">Use trackpad for dragging</span>.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt-band" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <div><h3>Why does my Mac keep dragging after I lift my finger?</h3><p>With macOS dragging set to Without Drag Lock, the Mac keeps holding the item for a moment after you lift, so you can touch again to continue the drag. There is no setting to shorten that wait. With Drag Lock, it holds on until you tap again.</p></div>
+      <div><h3>What is this gesture called?</h3><p>Windows calls it Tap twice and drag. On a Mac it is called dragging, under Accessibility, Pointer Control, Trackpad Options. People also call it double tap and drag, tap and drag, tap to drag or tap-and-a-half.</p></div>
+      <div><h3>Can I remove the drag lock delay in macOS settings?</h3><p>No. macOS offers Without Drag Lock, With Drag Lock and Three-Finger Drag, and none of them lets go the moment you lift one finger. DoubleTapDrag replaces the built-in dragging: you turn that off and DoubleTapDrag does the drag instead.</p></div>
+      <div><h3>Does it slow down my Mac or drain the battery?</h3><p>No. It uses about 18 MB of memory and no CPU while your fingers are off the trackpad, and around 1% while you use it.</p></div>
+      <div><h3>Why does it need Accessibility permission?</h3><p>To press and release the mouse button for you and to turn pointer moves into a drag. DoubleTapDrag never connects to the internet and collects nothing.</p></div>
+      <div><h3>Does it work with Magic Trackpad?</h3><p>Yes. It listens to every Apple multitouch trackpad, built in or Magic Trackpad, and follows the one you are touching.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap bar">
+    <a href="https://github.com/Mattciao96/doubletapdrag">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

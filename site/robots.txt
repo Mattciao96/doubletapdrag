@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doubletapdrag.pages.dev/sitemap.xml
