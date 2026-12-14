@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!-- The installer window is 600 x 400; this square canvas is cropped to its middle 400 rows. -->
+  <rect width="600" height="600" fill="#ffffff"/>
+  <g transform="translate(0,100)">
+    <!-- arrow from the app (centre 160,175) to Applications (centre 440,175) -->
+    <path d="M250 175 C 285 150, 315 150, 348 168" fill="none" stroke="#1d2bd8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M330 150 L 352 170 L 326 180" fill="none" stroke="#1d2bd8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="300" y="318" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif"
+          font-size="17" font-weight="600" fill="#14110f">Drag DoubleTapDrag into Applications</text>
+    <text x="300" y="346" text-anchor="middle" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif"
+          font-size="12.5" fill="#5b5d6b">If macOS blocks the first open: System Settings › Privacy &amp; Security › Open Anyway</text>
+  </g>
+</svg>
