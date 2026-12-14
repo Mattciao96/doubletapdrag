@@ -12,7 +12,7 @@ macOS has three ways to drag with the trackpad, and none of them works like Wind
 
 | Option | When you lift your finger |
 | --- | --- |
-| macOS: Without Drag Lock | Keeps holding for a moment, in case you touch again |
+| macOS: Without Drag Lock | Keeps holding for about half a second, in case you touch again |
 | macOS: With Drag Lock | Keeps holding until you tap again |
 | macOS: Three-Finger Drag | A different gesture: you drag with three fingers |
 | **DoubleTapDrag** | **Drops instantly** |

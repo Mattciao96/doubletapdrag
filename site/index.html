@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoubleTapDrag: Windows-style double tap and drag for Mac trackpads</title>
 <meta name="claude:search" content="Landing page for DoubleTapDrag, a free Mac menu bar app that gives the trackpad Windows-style double tap and drag. It shows a timeline of macOS dragging versus DoubleTapDrag after the finger lifts, a comparison of the macOS drag settings, install steps and an FAQ. A white product homepage with an ultramarine accent.">
-<meta name="description" content="Double tap and drag on your Mac trackpad like on Windows: the item drops the instant you lift your finger. No drag lock, no delay. Free menu bar app.">
+<meta name="description" content="Double tap and drag on your MacBook trackpad like on Windows: the item drops the instant you lift. No drag lock, no release delay. Free Mac menu bar app.">
 <link rel="canonical" href="https://doubletapdrag.pages.dev/">
 <meta name="theme-color" content="#1d2bd8">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -28,9 +28,12 @@
  "downloadUrl":"https://github.com/Mattciao96/doubletapdrag/releases/latest/download/DoubleTapDrag.zip",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"Why does my Mac keep dragging after I lift my finger?","acceptedAnswer":{"@type":"Answer","text":"With macOS dragging set to Without Drag Lock, the Mac keeps holding the item for a moment after you lift, so you can touch again to continue the drag. There is no setting to shorten that wait. With Drag Lock, it holds on until you tap again."}},
+ {"@type":"Question","name":"Why does my Mac keep dragging after I lift my finger?","acceptedAnswer":{"@type":"Answer","text":"With macOS dragging set to Without Drag Lock, the Mac keeps holding the item for about half a second after you lift, so you can touch again to continue the drag. That is the release delay, and there is no setting to shorten it. With Drag Lock, it holds on until you tap again."}},
  {"@type":"Question","name":"What is this gesture called?","acceptedAnswer":{"@type":"Answer","text":"Windows calls it Tap twice and drag. On a Mac it is called dragging, under Accessibility, Pointer Control, Trackpad Options. People also call it double tap and drag, tap and drag, tap to drag or tap-and-a-half."}},
  {"@type":"Question","name":"Can I remove the drag lock delay in macOS settings?","acceptedAnswer":{"@type":"Answer","text":"No. macOS offers Without Drag Lock, With Drag Lock and Three-Finger Drag, and none of them lets go the moment you lift one finger. DoubleTapDrag replaces the built-in dragging: you turn that off and DoubleTapDrag does the drag instead."}},
+ {"@type":"Question","name":"Is there a Terminal command to remove the release delay?","acceptedAnswer":{"@type":"Answer","text":"No known one. People have asked for years, but no Terminal command or hidden setting is known to change how long macOS keeps holding after you lift. DoubleTapDrag gets around it by doing the drag itself."}},
+ {"@type":"Question","name":"What about three-finger drag?","acceptedAnswer":{"@type":"Answer","text":"It is a different gesture: you drag with three fingers instead of double tapping, and many people report that it also holds on briefly after they lift. If you want the Windows gesture with one finger, use DoubleTapDrag."}},
+ {"@type":"Question","name":"Does it work on MacBook Air and MacBook Pro?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is made for the built-in trackpad of MacBook Air and MacBook Pro. So far it has only been tested on macOS 27."}},
  {"@type":"Question","name":"Does it slow down my Mac or drain the battery?","acceptedAnswer":{"@type":"Answer","text":"No. It uses about 18 MB of memory and no CPU while your fingers are off the trackpad, and around 1% while you use it."}},
  {"@type":"Question","name":"Why does it need Accessibility permission?","acceptedAnswer":{"@type":"Answer","text":"To press and release the mouse button for you and to turn pointer moves into a drag. DoubleTapDrag never connects to the internet and collects nothing."}},
  {"@type":"Question","name":"Does it work with Magic Trackpad?","acceptedAnswer":{"@type":"Answer","text":"Yes. It listens to every Apple multitouch trackpad, built in or Magic Trackpad, and follows the one you are touching."}}
@@ -93,6 +96,8 @@ h3{font-size:17px;margin:0 0 4px;font-weight:650}
 .lift{position:absolute;left:45%;top:-7px;bottom:-7px;border-left:2px dashed var(--soft);z-index:1}
 .ph{position:absolute;z-index:3;top:-8px;bottom:-8px;width:2px;background:var(--acc);left:0;opacity:0}
 .axis{grid-column:2;font-size:14px;color:var(--soft);text-align:right;padding-top:2px}
+.ms{position:absolute;z-index:2;top:50%;left:var(--l);transform:translate(-50%,-50%);font-size:13px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:var(--bg);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.us .ms{color:var(--acc);transform:translate(0,-50%)}
 @media (prefers-reduced-motion:no-preference){
 .ph{animation:sweep 5s linear infinite}
 .drop{animation:pop 5s infinite both}
@@ -153,7 +158,7 @@ td:first-child{white-space:normal}
   <div class="wrap hero">
     <div>
       <h1>Windows-style double tap and drag for your Mac trackpad</h1>
-      <p class="lede">Double tap and drag. Lift your finger and the item drops right there: no drag lock, no waiting, no extra tap to let go.</p>
+      <p class="lede">Double tap and drag on your MacBook trackpad. Lift your finger and the item drops right there: no drag lock, no release delay, no extra tap to let go.</p>
       <div class="cta">
         <a class="btn main" href="https://github.com/Mattciao96/doubletapdrag/releases/latest/download/DoubleTapDrag.zip">Download for Mac</a>
         <a class="btn alt" href="https://github.com/Mattciao96/doubletapdrag">Source on GitHub</a>
@@ -161,23 +166,23 @@ td:first-child{white-space:normal}
       <p class="fine">Only tested on macOS 27.</p>
     </div>
 
-    <figure class="tl" style="margin:0" aria-label="Timeline: with macOS dragging set to Without Drag Lock, the item stays held for a moment after the finger lifts; with DoubleTapDrag it drops at the moment of lifting.">
+    <figure class="tl" style="margin:0" aria-label="Timeline: with macOS dragging set to Without Drag Lock, the item stays held for about 500 ms after the finger lifts; with DoubleTapDrag it drops at the moment of lifting, after 0 ms.">
       <figcaption>What happens when you lift your finger</figcaption>
 
       <div class="who first">macOS<small>Without Drag Lock</small></div>
       <div class="track">
         <div class="liftlab"><span>finger lifts</span></div>
-        <div class="rail"><span class="seg drag" style="--w:45%">dragging</span><span class="seg hang" style="--l:45%;--w:33%"></span><span class="lift"></span><span class="drop" style="--l:78%"></span><span class="ph"></span></div>
-        <div class="note">Still holding after you lift, then <b>&nbsp;drops a moment later</b></div>
+        <div class="rail"><span class="seg drag" style="--w:45%">dragging</span><span class="seg hang" style="--l:45%;--w:33%"></span><span class="ms" style="--l:61.5%">≈ 500 ms</span><span class="lift"></span><span class="drop" style="--l:78%"></span><span class="ph"></span></div>
+        <div class="note">Still holding after you lift, then <b>&nbsp;drops about half a second later</b></div>
       </div>
 
       <div class="who us">DoubleTapDrag</div>
       <div class="track us">
-        <div class="rail"><span class="seg drag" style="--w:45%">dragging</span><span class="lift"></span><span class="drop" style="--l:45%"></span><span class="ph"></span></div>
-        <div class="note"><b>Drops the instant you lift</b></div>
+        <div class="rail"><span class="seg drag" style="--w:45%">dragging</span><span class="ms" style="--l:calc(45% + 26px)">0 ms</span><span class="lift"></span><span class="drop" style="--l:45%"></span><span class="ph"></span></div>
+        <div class="note"><b>Drops the instant you lift: 0 ms</b></div>
       </div>
 
-      <div class="axis">time →</div>
+      <div class="axis">time, slowed down →</div>
     </figure>
     <!-- Demo video: put demo.mp4 (and a demo.jpg still) next to this file and paste this here:
     <video src="demo.mp4" poster="demo.jpg" autoplay muted loop playsinline width="1240" style="width:100%;height:auto;border-radius:18px" aria-label="DoubleTapDrag demo: tap, drag a file, lift to drop"></video>
@@ -190,12 +195,12 @@ td:first-child{white-space:normal}
     <div>
       <h2>No macOS setting drops when you lift</h2>
       <p>macOS has three ways to drag with the trackpad. None of them works like Windows, where the drag ends the moment your finger leaves the touchpad.</p>
-      <p>We looked for another Mac app that fixes this and couldn't find one that's still maintained. So we made DoubleTapDrag.</p>
+      <p>DoubleTapDrag brings that behavior to the Mac: double tap, drag, lift, and the item drops right away.</p>
     </div>
     <table class="stack">
       <thead><tr><th>Option</th><th>When you lift your finger</th><th>Like Windows</th></tr></thead>
       <tbody>
-        <tr><td data-l="Option">Without Drag Lock</td><td data-l="When you lift">Keeps holding for a moment, in case you touch again</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
+        <tr><td data-l="Option">Without Drag Lock</td><td data-l="When you lift">Keeps holding for about half a second, in case you touch again</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
         <tr><td data-l="Option">With Drag Lock</td><td data-l="When you lift">Keeps holding until you tap again</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
         <tr><td data-l="Option">Three-Finger Drag</td><td data-l="When you lift">A different gesture: you drag with three fingers</td><td data-l="Like Windows"><span class="no">No</span></td></tr>
         <tr class="win"><td data-l="Option">DoubleTapDrag</td><td data-l="When you lift">Drops instantly</td><td data-l="Like Windows"><span class="yes">Yes</span></td></tr>
@@ -208,7 +213,7 @@ td:first-child{white-space:normal}
   <div class="wrap cols">
     <div>
       <h2>Install in a minute</h2>
-      <p>DoubleTapDrag lives in the menu bar. From its hand icon you can pause it, start it at login or quit it.</p>
+      <p>DoubleTapDrag lives in the menu bar. From its icon you can pause it, start it at login or quit it.</p>
       <div class="cta" style="margin-top:22px">
         <a class="btn main" href="https://github.com/Mattciao96/doubletapdrag/releases/latest/download/DoubleTapDrag.zip">Download for Mac</a>
       </div>
@@ -226,9 +231,12 @@ td:first-child{white-space:normal}
   <div class="wrap">
     <h2>FAQ</h2>
     <div class="faq">
-      <div><h3>Why does my Mac keep dragging after I lift my finger?</h3><p>With macOS dragging set to Without Drag Lock, the Mac keeps holding the item for a moment after you lift, so you can touch again to continue the drag. There is no setting to shorten that wait. With Drag Lock, it holds on until you tap again.</p></div>
+      <div><h3>Why does my Mac keep dragging after I lift my finger?</h3><p>With macOS dragging set to Without Drag Lock, the Mac keeps holding the item for about half a second after you lift, so you can touch again to continue the drag. That is the release delay, and there is no setting to shorten it. With Drag Lock, it holds on until you tap again.</p></div>
       <div><h3>What is this gesture called?</h3><p>Windows calls it Tap twice and drag. On a Mac it is called dragging, under Accessibility, Pointer Control, Trackpad Options. People also call it double tap and drag, tap and drag, tap to drag or tap-and-a-half.</p></div>
       <div><h3>Can I remove the drag lock delay in macOS settings?</h3><p>No. macOS offers Without Drag Lock, With Drag Lock and Three-Finger Drag, and none of them lets go the moment you lift one finger. DoubleTapDrag replaces the built-in dragging: you turn that off and DoubleTapDrag does the drag instead.</p></div>
+      <div><h3>Is there a Terminal command to remove the release delay?</h3><p>No known one. People have asked for years, but no Terminal command or hidden setting is known to change how long macOS keeps holding after you lift. DoubleTapDrag gets around it by doing the drag itself.</p></div>
+      <div><h3>What about three-finger drag?</h3><p>It is a different gesture: you drag with three fingers instead of double tapping, and many people report that it also holds on briefly after they lift. If you want the Windows gesture with one finger, use DoubleTapDrag.</p></div>
+      <div><h3>Does it work on MacBook Air and MacBook Pro?</h3><p>Yes, it is made for the built-in trackpad of MacBook Air and MacBook Pro. So far it has only been tested on macOS 27.</p></div>
       <div><h3>Does it slow down my Mac or drain the battery?</h3><p>No. It uses about 18 MB of memory and no CPU while your fingers are off the trackpad, and around 1% while you use it.</p></div>
       <div><h3>Why does it need Accessibility permission?</h3><p>To press and release the mouse button for you and to turn pointer moves into a drag. DoubleTapDrag never connects to the internet and collects nothing.</p></div>
       <div><h3>Does it work with Magic Trackpad?</h3><p>Yes. It listens to every Apple multitouch trackpad, built in or Magic Trackpad, and follows the one you are touching.</p></div>
